@@ -1,25 +1,53 @@
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
-void PrintTheNumberBetweenRange(int from , int to)
+int randomNumber(int from , int to)
 {
-    for(int i = from ; i <= to ; i++)
+    return rand() % (to - from + 1) + from;
+}
+void FullMatrixArrayWithRandomNumber(int arr[10][10] , int rows , int cols)
+{
+    for(int i = 0 ; i < rows ; i++)
     {
-        cout <<i<<"   ";
+        for(int j = 0 ; j < cols ; j++)
+        {
+          arr[i][j] = randomNumber(1 , 10);
+        }
+    }
+}
+void PrintMatrixArray(int arr[10][10] , int rows , int cols)
+{
+    for(int i = 0 ; i < rows ; i++)
+    {
+        for(int j = 0 ; j < cols ; j++)
+        {
+            cout <<setw(3)<<arr[i][j]<<"   ";
+        }
+        cout <<endl;
     }
     cout <<endl;
 }
-void printEveneNumbers(int x)
+bool ChekNumberInMatrixArray(int arr[10][10] , int rows , int cols , short target)
 {
-    for(int i = 1 ; i <= x ; i++)
+    for(int i = 0 ; i < rows ; i++)
     {
-        if(i%2 == 0)
-            cout <<i<<"   ";
+        for(int j = 0 ; j < cols ; j++)
+        {
+            if(arr[i][j] == target)
+                return true;
+        }
     }
-    cout <<endl;
+    return false;
 }
 int main()
 {
-    PrintTheNumberBetweenRange(1 , 10);
-    printEveneNumbers(10);
+    srand((unsigned)time(NULL));
+    int arr[10][10];
+    FullMatrixArrayWithRandomNumber(arr , 3 , 3);
+    PrintMatrixArray(arr , 3 , 3);
+    if(ChekNumberInMatrixArray(arr , 3 , 3 , 7))
+        cout <<"The Number Found";
+    else
+        cout <<"Not found";
 }
